@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --shell-x: clamp(1.25rem, 5vw, 3rem);
+    --line: rgba(148, 172, 226, 0.12);
+    --line-strong: rgba(148, 172, 226, 0.22);
+  }
+
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* keeps anchor targets clear of the sticky navigation */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-mist-300 antialiased;
+    /* prevents any horizontal overflow from decorative elements */
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(61, 107, 255, 0.35);
+    color: #eaf0ff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5b8cff;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-mist-100;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: theme("maxWidth.shell");
+    margin-inline: auto;
+    padding-inline: var(--shell-x);
+  }
+
+  .section {
+    @apply relative py-20 sm:py-24 lg:py-32;
+  }
+
+  /* eyebrow label used above every section heading */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.28em] text-electric-400;
+  }
+
+  .glass {
+    background:
+      linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.055) 0%,
+        rgba(255, 255, 255, 0.015) 45%,
+        rgba(255, 255, 255, 0) 100%
+      ),
+      rgba(11, 18, 36, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    @apply shadow-card;
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--line-strong) 18%,
+      var(--line-strong) 82%,
+      transparent
+    );
+  }
+
+  .gradient-text {
+    background: linear-gradient(100deg, #eaf0ff 0%, #a8c0ff 45%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply btn text-ink-950;
+    background: linear-gradient(100deg, #5b8cff, #8b5cf6);
+    box-shadow: 0 10px 34px -14px rgba(91, 140, 255, 0.9);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 14px 40px -12px rgba(139, 92, 246, 0.85);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply btn border border-[color:var(--line-strong)] bg-white/[0.02] text-mist-100;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(91, 140, 255, 0.08);
+    border-color: rgba(91, 140, 255, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-[color:var(--line)] bg-ink-900/70 px-4 py-3 text-sm text-mist-100 outline-none transition-colors duration-200 placeholder:text-mist-700;
+  }
+
+  .field:focus {
+    border-color: rgba(91, 140, 255, 0.55);
+    background: rgba(7, 11, 22, 0.95);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 34px rgba(91, 140, 255, 0.35);
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+}
+
+/* Respect the visitor's motion preference across the whole site */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
